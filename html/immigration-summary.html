@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Travel Itinerary &amp; Accommodation Summary — Dec 10–22, 2026</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Sarabun", "Noto Sans Thai", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .toolbar {
+    max-width: 840px;
+    margin: 0 auto 16px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .btn-print {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-print:hover { background: #1e40af; }
+
+  .sheet {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .doc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .purpose-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+    margin-bottom: 18px;
+  }
+
+  .meta-box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .meta-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .meta-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  h2.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin: 18px 0 8px;
+    padding-left: 8px;
+    border-left: 3px solid var(--accent);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  tr.highlight-row td {
+    background: #f8fafc;
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid #bbf7d0;
+    white-space: nowrap;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+  }
+
+  .appendix {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .appendix.hidden {
+    display: none;
+  }
+
+  .voucher-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .voucher-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .voucher-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .voucher-name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .voucher-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .voucher-img {
+    display: block;
+    max-width: 100%;
+    max-height: 430px;
+    width: auto;
+    margin: 0 auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    object-fit: contain;
+  }
+
+  .voucher-img + .voucher-img {
+    margin-top: 10px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 11mm 13mm;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+      font-size: 11.5px;
+    }
+
+    .toolbar {
+      display: none !important;
+    }
+
+    .sheet {
+      max-width: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    table {
+      font-size: 11px;
+    }
+
+    th, td {
+      padding: 5px 7px;
+    }
+
+    tr, .meta-box, .voucher-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .appendix {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+      break-before: page;
+      page-break-before: always;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-left">
+    <a class="back-link" href="itinerary-full-v2.html" data-en="&larr; Back to Full Plan" data-th="&larr; กลับไปหน้าแพลนเต็ม">&larr; Back to Full Plan</a>
+    <label class="toggle-label">
+      <input type="checkbox" id="toggleVouchers" checked>
+      <span data-en="Include Hotel Booking Screenshots" data-th="แนบรูปใบจองโรงแรมท้ายหน้า">Include Hotel Booking Screenshots</span>
+    </label>
+  </div>
+  <div class="toolbar-right">
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-btn" id="btnTh" onclick="setLang('th')">ไทย</button>
+    </div>
+    <button class="btn-print" type="button" onclick="window.print()" data-en="Print / Save PDF" data-th="ปริ้น / บันทึก PDF">Print / Save PDF</button>
+  </div>
+</div>
+
+<main class="sheet">
+  <header class="doc-header">
+    <div>
+      <h1 class="doc-title" data-en="JAPAN TRAVEL ITINERARY &amp; ACCOMMODATION" data-th="สรุปแผนการเดินทางและที่พักในญี่ปุ่น">JAPAN TRAVEL ITINERARY &amp; ACCOMMODATION</h1>
+      <p class="doc-subtitle" data-en="December 10 – December 22, 2026 (13 Days / 11 Hotel Nights) &middot; Travelers: Benz &amp; Unz (2 Adults, Thailand)" data-th="10 – 22 ธันวาคม 2026 (13 วัน / พักโรงแรม 11 คืน) &middot; ผู้เดินทาง: Benz &amp; Unz (2 คน, ประเทศไทย)">December 10 – December 22, 2026 (13 Days / 11 Hotel Nights) &middot; Travelers: Benz &amp; Unz (2 Adults, Thailand)</p>
+    </div>
+    <div class="purpose-badge" data-en="Purpose: Tourism" data-th="วัตถุประสงค์: ท่องเที่ยว">Purpose: Tourism</div>
+  </header>
+
+  <section class="meta-grid">
+    <div class="meta-box">
+      <div class="meta-label" data-en="Inbound Flight (Arrival)" data-th="เที่ยวบินขาเข้า (Arrival)">Inbound Flight (Arrival)</div>
+      <div class="meta-value" data-en="ANA — NH878 &middot; Dec 10, 2026" data-th="ANA — NH878 &middot; 10 ธ.ค. 2026">ANA — NH878 &middot; Dec 10, 2026</div>
+      <div class="meta-sub" data-en="Bangkok (BKK) ~14:20 &rarr; Tokyo Haneda Terminal 3 (HND) 22:10" data-th="กรุงเทพฯ (BKK) ~14:20 &rarr; โตเกียว ฮาเนดะ Terminal 3 (HND) 22:10">Bangkok (BKK) ~14:20 &rarr; Tokyo Haneda Terminal 3 (HND) 22:10</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label" data-en="Outbound Flight (Departure)" data-th="เที่ยวบินขากลับ (Departure)">Outbound Flight (Departure)</div>
+      <div class="meta-value" data-en="ANA — NH877 &middot; Dec 22, 2026" data-th="ANA — NH877 &middot; 22 ธ.ค. 2026">ANA — NH877 &middot; Dec 22, 2026</div>
+      <div class="meta-sub" data-en="Tokyo Haneda Terminal 3 (HND) 01:25 &rarr; Bangkok (BKK) ~06:30" data-th="โตเกียว ฮาเนดะ Terminal 3 (HND) 01:25 &rarr; กรุงเทพฯ (BKK) ~06:30">Tokyo Haneda Terminal 3 (HND) 01:25 &rarr; Bangkok (BKK) ~06:30</div>
+    </div>
+  </section>
+
+  <h2 class="section-title" data-en="1. Accommodation Schedule (6 Hotels &middot; 11 Nights &middot; Confirmed)" data-th="1. รายการที่พักตลอดทริป (6 แห่ง &middot; 11 คืน &middot; ยืนยันแล้ว)">1. Accommodation Schedule (6 Hotels &middot; 11 Nights &middot; Confirmed)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%" data-en="Stay Dates" data-th="วันที่เข้าพัก">Stay Dates</th>
+        <th style="width:6%" data-en="Nights" data-th="คืน">Nights</th>
+        <th style="width:27%" data-en="Hotel Name" data-th="ชื่อโรงแรม">Hotel Name</th>
+        <th style="width:29%" data-en="Address &amp; Phone" data-th="ที่อยู่และเบอร์โทร">Address &amp; Phone</th>
+        <th style="width:16%" data-en="Booking Ref" data-th="ข้อมูลการจอง">Booking Ref</th>
+        <th style="width:9%" data-en="Status" data-th="สถานะ">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-en="Dec 10 – Dec 11" data-th="10 – 11 ธ.ค.">Dec 10 – Dec 11</td>
+        <td>1</td>
+        <td><strong>Toyoko INN Haneda Airport 1</strong><br><span class="meta-sub">東横INN羽田空港1</span></td>
+        <td>1-2-1 Haneda, Ota-ku, Tokyo 144-0043<br><span class="mono">Tel: +81-3-5737-1045</span></td>
+        <td>Agoda<br><span class="mono">ID: 2035829279</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td data-en="Dec 11 – Dec 12" data-th="11 – 12 ธ.ค.">Dec 11 – Dec 12</td>
+        <td>1</td>
+        <td><strong>Toyoko Inn Akiba Asakusabashi Station East Exit</strong></td>
+        <td>2-14-4 Yanagibashi, Taito-ku, Tokyo 111-0052<br><span class="mono">Tel: +81-3-5822-1045</span></td>
+        <td>Trip.com<br><span class="mono">No: 1622929209529335</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td data-en="Dec 12 – Dec 14" data-th="12 – 14 ธ.ค.">Dec 12 – Dec 14</td>
+        <td>2</td>
+        <td><strong>Kuretake Inn Premium Fujinomiya</strong></td>
+        <td>15-14 Chuo-cho, Fujinomiya-shi, Shizuoka 418-0065<br><span class="mono">Tel: +81-544-25-1511</span></td>
+        <td>Trip.com<br><span class="mono">No: 1622929199596134</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td data-en="Dec 14 – Dec 16" data-th="14 – 16 ธ.ค.">Dec 14 – Dec 16</td>
+        <td>2</td>
+        <td><strong>Hotel Associa Shizuoka</strong></td>
+        <td>56 Kurogane-cho, Aoi-ku, Shizuoka 420-0851<br><span class="mono">Tel: +81-54-254-4141</span></td>
+        <td>Trip.com<br><span class="mono">No: 1622926590924030</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td data-en="Dec 16 – Dec 18" data-th="16 – 18 ธ.ค.">Dec 16 – Dec 18</td>
+        <td>2</td>
+        <td><strong>Habitacion Station Mobile Cottage</strong></td>
+        <td>4731-4 Funatsu, Fujikawaguchiko-machi, Yamanashi 401-0301<br><span class="mono" data-en="Contact via Agoda / Booking.com (Self check-in)" data-th="ติดต่อผ่าน Agoda / Booking.com (เช็คอินด้วยตนเอง)">Contact via Agoda / Booking.com (Self check-in)</span></td>
+        <td>Agoda<br><span class="mono">ID: 2001122119</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+      <tr>
+        <td data-en="Dec 18 – Dec 21" data-th="18 – 21 ธ.ค.">Dec 18 – Dec 21</td>
+        <td>3</td>
+        <td><strong>Hotel Little Bird Oku-Asakusa</strong></td>
+        <td>5-14-4 Asakusa, Taito-ku, Tokyo 111-0032<br><span class="mono">Tel: +81-50-3695-0465</span></td>
+        <td>Booking.com<br><span class="mono" data-en="Check-in Dec 18–21" data-th="เช็คอิน 18–21 ธ.ค.">Check-in Dec 18–21</span></td>
+        <td><span class="status-pill" data-en="Confirmed" data-th="ยืนยันแล้ว">Confirmed</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title" data-en="2. Day-by-Day Travel Itinerary (Dec 10 – Dec 22, 2026)" data-th="2. แผนการเดินทางรายวัน (10 – 22 ธันวาคม 2026)">2. Day-by-Day Travel Itinerary (Dec 10 – Dec 22, 2026)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%" data-en="Date" data-th="วันที่">Date</th>
+        <th style="width:18%" data-en="Location" data-th="พื้นที่">Location</th>
+        <th style="width:20%" data-en="Transport" data-th="การเดินทาง">Transport</th>
+        <th data-en="Planned Activities" data-th="กิจกรรมหลัก">Planned Activities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-en="<strong>Dec 10 (Thu)</strong><br>Day 0" data-th="<strong>10 ธ.ค. (พฤ)</strong><br>Day 0"><strong>Dec 10 (Thu)</strong><br>Day 0</td>
+        <td data-en="Haneda, Tokyo" data-th="ฮาเนดะ, โตเกียว">Haneda, Tokyo</td>
+        <td data-en="ANA NH878 + Hotel Shuttle" data-th="ANA NH878 + รถรับส่งโรงแรม">ANA NH878 + Hotel Shuttle</td>
+        <td data-en="Arrive at Haneda Airport Terminal 3 at 22:10. Check in at Toyoko INN Haneda Airport 1." data-th="ถึงสนามบินฮาเนดะ Terminal 3 เวลา 22:10 น. เข้าพัก Toyoko INN Haneda Airport 1">Arrive at Haneda Airport Terminal 3 at 22:10. Check in at Toyoko INN Haneda Airport 1.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 11 (Fri)</strong><br>Day 1" data-th="<strong>11 ธ.ค. (ศ)</strong><br>Day 1"><strong>Dec 11 (Fri)</strong><br>Day 1</td>
+        <td data-en="Tokyo" data-th="โตเกียว">Tokyo</td>
+        <td data-en="Keikyu Airport Line / JR" data-th="Keikyu Airport Line / JR">Keikyu Airport Line / JR</td>
+        <td data-en="Transfer to Asakusabashi and drop luggage. Sightseeing in Shinjuku, Harajuku, and Shibuya." data-th="ย้ายเข้าย่าน Asakusabashi ฝากกระเป๋า แล้วเที่ยว Shinjuku, Harajuku และ Shibuya">Transfer to Asakusabashi and drop luggage. Sightseeing in Shinjuku, Harajuku, and Shibuya.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 12 (Sat)</strong><br>Day 2" data-th="<strong>12 ธ.ค. (ส)</strong><br>Day 2"><strong>Dec 12 (Sat)</strong><br>Day 2</td>
+        <td data-en="Tokyo &rarr; Fujinomiya" data-th="โตเกียว &rarr; ฟูจิโนมิยะ">Tokyo &rarr; Fujinomiya</td>
+        <td data-en="Highway Bus / JR" data-th="รถบัสทางไกล / JR">Highway Bus / JR</td>
+        <td data-en="Travel to Fujinomiya. Visit Fujisan Hongu Sengen Taisha Shrine." data-th="เดินทางไป Fujinomiya และสักการะศาลเจ้า Fujisan Hongu Sengen Taisha">Travel to Fujinomiya. Visit Fujisan Hongu Sengen Taisha Shrine.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 13 (Sun)</strong><br>Day 3" data-th="<strong>13 ธ.ค. (อา)</strong><br>Day 3"><strong>Dec 13 (Sun)</strong><br>Day 3</td>
+        <td data-en="Fujinomiya" data-th="ฟูจิโนมิยะ">Fujinomiya</td>
+        <td data-en="Local Bus" data-th="รถบัสท้องถิ่น">Local Bus</td>
+        <td data-en="Sightseeing at Shiraito Falls, Lake Tanuki, and Mt. Fuji viewpoints." data-th="เที่ยวน้ำตก Shiraito, ทะเลสาบ Tanuki และจุดชมวิวภูเขาไฟฟูจิ">Sightseeing at Shiraito Falls, Lake Tanuki, and Mt. Fuji viewpoints.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 14 (Mon)</strong><br>Day 4" data-th="<strong>14 ธ.ค. (จ)</strong><br>Day 4"><strong>Dec 14 (Mon)</strong><br>Day 4</td>
+        <td data-en="Fujinomiya &rarr; Shizuoka" data-th="ฟูจิโนมิยะ &rarr; ชิซุโอกะ">Fujinomiya &rarr; Shizuoka</td>
+        <td data-en="JR Minobu + Tokaido Line" data-th="JR Minobu + Tokaido Line">JR Minobu + Tokaido Line</td>
+        <td data-en="Travel to Shizuoka City. Check in at Hotel Associa Shizuoka and explore downtown." data-th="เดินทางสู่เมืองชิซุโอกะ เข้าพัก Hotel Associa Shizuoka และเดินเล่นในเมือง">Travel to Shizuoka City. Check in at Hotel Associa Shizuoka and explore downtown.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 15 (Tue)</strong><br>Day 5" data-th="<strong>15 ธ.ค. (อ)</strong><br>Day 5"><strong>Dec 15 (Tue)</strong><br>Day 5</td>
+        <td data-en="Shizuoka / Shimizu" data-th="ชิซุโอกะ / ชิมิสุ">Shizuoka / Shimizu</td>
+        <td data-en="Local Bus / Ropeway / JR" data-th="รถบัส / กระเช้า / JR">Local Bus / Ropeway / JR</td>
+        <td data-en="Visit Nihondaira, Kunozan Toshogu Shrine, Miho Pine Grove, and Shimizu Port." data-th="เที่ยวยอดเขา Nihondaira, ศาลเจ้า Kunozan Toshogu, ป่าสน Miho และท่าเรือชิมิสุ">Visit Nihondaira, Kunozan Toshogu Shrine, Miho Pine Grove, and Shimizu Port.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 16 (Wed)</strong><br>Day 6" data-th="<strong>16 ธ.ค. (พ)</strong><br>Day 6"><strong>Dec 16 (Wed)</strong><br>Day 6</td>
+        <td data-en="Shizuoka &rarr; Kawaguchiko" data-th="ชิซุโอกะ &rarr; คาวากุจิโกะ">Shizuoka &rarr; Kawaguchiko</td>
+        <td data-en="Direct Highway Bus" data-th="รถบัสตรง (Direct Highway Bus)">Direct Highway Bus</td>
+        <td data-en="Travel to Kawaguchiko. Check in at Habitacion Station Mobile Cottage." data-th="เดินทางสู่ Kawaguchiko และเข้าพัก Habitacion Station Mobile Cottage">Travel to Kawaguchiko. Check in at Habitacion Station Mobile Cottage.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 17 (Thu)</strong><br>Day 7" data-th="<strong>17 ธ.ค. (พฤ)</strong><br>Day 7"><strong>Dec 17 (Thu)</strong><br>Day 7</td>
+        <td data-en="Kawaguchiko" data-th="คาวากุจิโกะ">Kawaguchiko</td>
+        <td data-en="Fujikyu Line / Local Bus" data-th="รถไฟ Fujikyu / รถบัสท้องถิ่น">Fujikyu Line / Local Bus</td>
+        <td data-en="Visit Chureito Pagoda, Mt. Tenjo Ropeway, and Lake Kawaguchi." data-th="เที่ยวเจดีย์แดง Chureito, กระเช้า Mt. Tenjo และรอบทะเลสาบคาวากุจิ">Visit Chureito Pagoda, Mt. Tenjo Ropeway, and Lake Kawaguchi.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 18 (Fri)</strong><br>Day 8" data-th="<strong>18 ธ.ค. (ศ)</strong><br>Day 8"><strong>Dec 18 (Fri)</strong><br>Day 8</td>
+        <td data-en="Kawaguchiko &rarr; Tokyo" data-th="คาวากุจิโกะ &rarr; โตเกียว">Kawaguchiko &rarr; Tokyo</td>
+        <td data-en="Highway Bus + Tsukuba Express" data-th="รถบัสทางไกล + Tsukuba Express">Highway Bus + Tsukuba Express</td>
+        <td data-en="Return to Tokyo (Oku-Asakusa). Evening walk at Nakameguro Canal." data-th="เดินทางกลับโตเกียว (Oku-Asakusa) ช่วงเย็นเดินเล่นคลอง Nakameguro">Return to Tokyo (Oku-Asakusa). Evening walk at Nakameguro Canal.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 19 (Sat)</strong><br>Day 9" data-th="<strong>19 ธ.ค. (ส)</strong><br>Day 9"><strong>Dec 19 (Sat)</strong><br>Day 9</td>
+        <td data-en="Tokyo" data-th="โตเกียว">Tokyo</td>
+        <td data-en="Tokyo Metro / Yurikamome" data-th="Tokyo Metro / Yurikamome">Tokyo Metro / Yurikamome</td>
+        <td data-en="Visit Tsukiji Outer Market, Odaiba (Gundam), and Ginza." data-th="เที่ยวตลาดปลา Tsukiji, Odaiba (Gundam) และย่าน Ginza">Visit Tsukiji Outer Market, Odaiba (Gundam), and Ginza.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 20 (Sun)</strong><br>Day 10" data-th="<strong>20 ธ.ค. (อา)</strong><br>Day 10"><strong>Dec 20 (Sun)</strong><br>Day 10</td>
+        <td data-en="Tokyo" data-th="โตเกียว">Tokyo</td>
+        <td data-en="JR / Tokyo Metro" data-th="JR / Tokyo Metro">JR / Tokyo Metro</td>
+        <td data-en="Visit Yanaka Ginza, Ueno Park, and Akihabara." data-th="เที่ยวย่านเก่า Yanaka Ginza, สวน Ueno และ Akihabara">Visit Yanaka Ginza, Ueno Park, and Akihabara.</td>
+      </tr>
+      <tr>
+        <td data-en="<strong>Dec 21 (Mon)</strong><br>Day 11" data-th="<strong>21 ธ.ค. (จ)</strong><br>Day 11"><strong>Dec 21 (Mon)</strong><br>Day 11</td>
+        <td data-en="Tokyo &rarr; Haneda T3" data-th="โตเกียว &rarr; ฮาเนดะ T3">Tokyo &rarr; Haneda T3</td>
+        <td data-en="Toei Asakusa + Keikyu Line" data-th="Toei Asakusa + Keikyu Line">Toei Asakusa + Keikyu Line</td>
+        <td data-en="Check out. Visit Senso-ji Temple (Asakusa) and Tokyo Skytree. Arrive at Haneda Terminal 3 before 21:00." data-th="เช็คเอาท์ เที่ยววัด Senso-ji (Asakusa) และ Tokyo Skytree เดินทางถึงสนามบินฮาเนดะ T3 ก่อน 21:00 น.">Check out. Visit Senso-ji Temple (Asakusa) and Tokyo Skytree. Arrive at Haneda Terminal 3 before 21:00.</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-en="<strong>Dec 22 (Tue)</strong><br>Day 12" data-th="<strong>22 ธ.ค. (อ)</strong><br>Day 12"><strong>Dec 22 (Tue)</strong><br>Day 12</td>
+        <td data-en="Haneda &rarr; Bangkok" data-th="ฮาเนดะ &rarr; กรุงเทพฯ">Haneda &rarr; Bangkok</td>
+        <td>ANA NH877</td>
+        <td data-en="Depart Haneda Terminal 3 at 01:25. Arrive Bangkok Suvarnabhumi (BKK) ~06:30." data-th="ออกจากฮาเนดะ Terminal 3 เวลา 01:25 น. ถึงสุวรรณภูมิ (BKK) ~06:30 น.">Depart Haneda Terminal 3 at 01:25. Arrive Bangkok Suvarnabhumi (BKK) ~06:30.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="appendix" id="voucherAppendix">
+    <h2 class="section-title" data-en="Appendix: Hotel Booking Confirmations (6 Hotels)" data-th="ภาคผนวก: รูปใบจองโรงแรมทั้งหมด (6 แห่ง)">Appendix: Hotel Booking Confirmations (6 Hotels)</h2>
+    <div class="voucher-grid">
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="1. Toyoko INN Haneda Airport 1 (Dec 10–11)" data-th="1. Toyoko INN Haneda Airport 1 (10–11 ธ.ค.)">1. Toyoko INN Haneda Airport 1 (Dec 10–11)</span>
+          <span class="voucher-meta">Agoda &middot; Booking ID: 2035829279</span>
+        </div>
+        <img class="voucher-img" src="../ticket/00_toyoko_inn_haneda_airport_1.png" alt="Toyoko INN Haneda Airport 1 Booking">
+      </div>
+
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="2. Toyoko Inn Akiba Asakusabashi Station East Exit (Dec 11–12)" data-th="2. Toyoko Inn Akiba Asakusabashi Station East Exit (11–12 ธ.ค.)">2. Toyoko Inn Akiba Asakusabashi Station East Exit (Dec 11–12)</span>
+          <span class="voucher-meta">Trip.com &middot; Booking No: 1622929209529335</span>
+        </div>
+        <img class="voucher-img" src="../ticket/01_toyoko_inn_asakusabashi_1.png" alt="Toyoko Inn Asakusabashi Booking Page 1">
+        <img class="voucher-img" src="../ticket/01_toyoko_inn_asakusabashi_2.png" alt="Toyoko Inn Asakusabashi Booking Page 2">
+      </div>
+
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="3. Kuretake Inn Premium Fujinomiya (Dec 12–14)" data-th="3. Kuretake Inn Premium Fujinomiya (12–14 ธ.ค.)">3. Kuretake Inn Premium Fujinomiya (Dec 12–14)</span>
+          <span class="voucher-meta">Trip.com &middot; Booking No: 1622929199596134</span>
+        </div>
+        <img class="voucher-img" src="../ticket/02_kuretake_inn_fujinomiya.png" alt="Kuretake Inn Premium Fujinomiya Booking">
+      </div>
+
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="4. Hotel Associa Shizuoka (Dec 14–16)" data-th="4. Hotel Associa Shizuoka (14–16 ธ.ค.)">4. Hotel Associa Shizuoka (Dec 14–16)</span>
+          <span class="voucher-meta">Trip.com &middot; Booking No: 1622926590924030</span>
+        </div>
+        <img class="voucher-img" src="../ticket/03_hotel_associa_shizuoka.png" alt="Hotel Associa Shizuoka Booking">
+      </div>
+
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="5. Habitacion Station Mobile Cottage (Dec 16–18)" data-th="5. Habitacion Station Mobile Cottage (16–18 ธ.ค.)">5. Habitacion Station Mobile Cottage (Dec 16–18)</span>
+          <span class="voucher-meta">Agoda &middot; Booking ID: 2001122119</span>
+        </div>
+        <img class="voucher-img" src="../ticket/04_habitacion_station_kawaguchiko.png" alt="Habitacion Station Mobile Cottage Booking">
+      </div>
+
+      <div class="voucher-card">
+        <div class="voucher-head">
+          <span class="voucher-name" data-en="6. Hotel Little Bird Oku-Asakusa (Dec 18–21)" data-th="6. Hotel Little Bird Oku-Asakusa (18–21 ธ.ค.)">6. Hotel Little Bird Oku-Asakusa (Dec 18–21)</span>
+          <span class="voucher-meta">Booking.com &middot; Dec 18–21</span>
+        </div>
+        <img class="voucher-img" src="../ticket/05_hotel_little_bird_oku_asakusa.png" alt="Hotel Little Bird Oku-Asakusa Booking">
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const toggle = document.getElementById('toggleVouchers');
+  const appendix = document.getElementById('voucherAppendix');
+  toggle.addEventListener('change', () => {
+    appendix.classList.toggle('hidden', !toggle.checked);
+  });
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnTh').classList.toggle('active', lang === 'th');
+    document.querySelectorAll('[data-en][data-th]').forEach(el => {
+      el.innerHTML = el.getAttribute(lang === 'th' ? 'data-th' : 'data-en');
+    });
+  }
+</script>
+
+</body>
+</html>

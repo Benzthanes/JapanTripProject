@@ -540,8 +540,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.language-toggle {
+.header-right-btns {
   margin-left: auto;
+  flex-shrink: 0;
+}
+.language-toggle {
   flex-shrink: 0;
   min-height: 36px;
   padding: 6px 14px;
@@ -550,6 +553,7 @@ body {
   background: rgba(255,255,255,0.12);
   color: white;
   font: 700 0.8rem/1 'Prompt', sans-serif;
+  text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2210,6 +2214,7 @@ details.t-detail .t-inner {
     </div>
     <div class="header-right-btns" style="display:flex;align-items:center;gap:8px">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="สลับโหมดมืด/สว่าง">🌙</button>
+      <a class="language-toggle" href="immigration-summary.html" data-en="🖨️ Immigration">🖨️ ปริ้น ตม.</a>
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English">English</button>
     </div>
   </div>
@@ -5027,6 +5032,17 @@ details.t-detail .t-inner {
       <div class="title">🗺️ สรุปทริป · 10–22 ธ.ค. 2026</div>
       <div class="subtitle">เส้นทาง ที่พัก และเรื่องสำคัญที่ควรรู้ก่อนออกเดินทาง</div>
     </div>
+
+    <a class="card hotel" href="immigration-summary.html" style="border-left:4px solid #1d4ed8;background:#eff6ff;">
+      <span class="icon">🖨️</span>
+      <div style="flex:1;min-width:0">
+        <div class="name" data-en="Printable Immigration Summary (EN / TH)">หน้าสรุปสำหรับปริ้นยื่น ตม. (EN / ไทย)</div>
+        <div class="meta" data-en="Flight info, 6 hotels, 13-day itinerary, and booking screenshots">รวมเที่ยวบิน ที่พัก 6 แห่ง แผน 13 วัน และรูปใบจองพร้อมสั่งปริ้น</div>
+      </div>
+      <div class="hotel-right-badges" data-no-translate>
+        <span class="ticket-badge" style="background:#1d4ed8;color:#fff;border-color:#1d4ed8;">เปิดหน้าปริ้น &rarr;</span>
+      </div>
+    </a>
 
     <div class="sec"><div class="sec-label" data-en="เส้นทาง 13 วัน">เส้นทาง 13 วัน</div></div>
     <div class="card transport">
