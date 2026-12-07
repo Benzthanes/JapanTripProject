@@ -301,6 +301,102 @@
     margin-top: 10px;
   }
 
+  .vjw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media screen and (max-width: 680px) {
+    body {
+      padding: 12px 10px 32px;
+    }
+
+    .toolbar {
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    .toolbar-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .sheet {
+      padding: 16px 14px;
+    }
+
+    .doc-header {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-title {
+      font-size: 17px;
+    }
+
+    .meta-grid,
+    .vjw-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .voucher-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    table, thead, tbody, tr, td {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    tbody tr.highlight-row {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      border: none;
+      padding: 4px 0;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: right;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    tbody td:last-child {
+      border-bottom: none;
+    }
+
+    tbody td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: left;
+      flex-shrink: 0;
+      max-width: 38%;
+    }
+  }
+
   @page {
     size: A4 portrait;
     margin: 11mm 13mm;
@@ -576,7 +672,7 @@
 
   <section class="appendix" id="voucherAppendix">
     <h2 class="section-title" data-en="Appendix A: Visit Japan Web QR Codes (Immigration &amp; Customs)" data-th="ภาคผนวก A: QR Code Visit Japan Web (ตรวจคนเข้าเมืองและศุลกากร)">Appendix A: Visit Japan Web QR Codes (Immigration &amp; Customs)</h2>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px">
+    <div class="vjw-grid">
       <div class="voucher-card">
         <div class="voucher-head">
           <span class="voucher-name">SRIAMORNRUTTANAKUL THANES</span>
@@ -674,6 +770,17 @@
     appendix.classList.toggle('hidden', !toggle.checked);
   });
 
+  function syncMobileLabels() {
+    document.querySelectorAll('table').forEach(table => {
+      const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(tr => {
+        Array.from(tr.children).forEach((td, idx) => {
+          if (headers[idx]) td.setAttribute('data-label', headers[idx]);
+        });
+      });
+    });
+  }
+
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.getElementById('btnEn').classList.toggle('active', lang === 'en');
@@ -681,7 +788,10 @@
     document.querySelectorAll('[data-en][data-th]').forEach(el => {
       el.innerHTML = el.getAttribute(lang === 'th' ? 'data-th' : 'data-en');
     });
+    syncMobileLabels();
   }
+
+  syncMobileLabels();
 </script>
 
 </body>
