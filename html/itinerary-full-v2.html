@@ -2202,6 +2202,46 @@ details.t-detail .t-inner {
   transform: scale(0.92);
 }
 
+.cred-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cred-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cred-lbl {
+  font-weight: 700;
+  min-width: 42px;
+}
+.cred-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(255, 255, 255, 0.75);
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+.cred-btn {
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #fff;
+  color: #0f172a;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cred-btn:hover { background: #f1f5f9; }
 </style>
 </head>
 <body>
@@ -2599,11 +2639,15 @@ details.t-detail .t-inner {
         <strong>✅ จองแล้วเรียบร้อย — รอบบ่าย 15:00 → 17:10 (ตัดตัวเลือกรอบเช้าออก)</strong>
         <strong>รถบัส:</strong> Fujikyu Shizuoka Bus · 便番号: 4 · 1号車 ที่นั่ง <strong>05D, 05C</strong> (2 ที่นั่ง)<br>
         <strong>เลขจอง:</strong> 予約番号 <strong>3404674</strong> · 注文番号 AR0000187216<br>
-        <strong>⚠️ วิธีแสดงตั๋ว:</strong> ต้องล็อกอินเปิด QR Code สดผ่านเว็บ <a href="https://www.fujiyamaconnect.jp/" target="_blank"><strong>Fujiyama Connect ↗</strong></a> ให้คนขับสแกน<br>
-        <strong style="color:#b91c1c">🚫 ห้ามใช้รูปแคปหน้าจอเด็ดขาด (Screenshots not allowed)</strong> · รหัสผ่านเว็บอยู่ใน Note LINE ของ Un
+        <strong>⚠️ วิธีแสดงตั๋ว:</strong> ต้องล็อกอินเปิด QR Code สดผ่านเว็บ <a href="https://www.fujiyamaconnect.jp/mypage/ticket/?wovn=en" target="_blank"><strong>Fujiyama Connect ↗</strong></a> ให้คนขับสแกน<br>
+        <strong style="color:#b91c1c">🚫 ห้ามใช้รูปแคปหน้าจอเด็ดขาด (Screenshots not allowed)</strong>
+        <div class="cred-box" data-no-translate>
+          <div class="cred-row"><span class="cred-lbl">User:</span><code class="cred-val">Benz.thanes@gmail.com</code><button type="button" class="cred-btn" onclick="copyCredText(this, 'Benz.thanes@gmail.com')">📋 คัดลอก</button></div>
+          <div class="cred-row"><span class="cred-lbl">Pass:</span><code class="cred-val" data-pw="Benzyoza8369@">•••••••••••••</code><button type="button" class="cred-btn" onclick="toggleCredPw(this)" title="แสดง/ซ่อนรหัสผ่าน">👁️</button><button type="button" class="cred-btn" onclick="copyCredText(this, 'Benzyoza8369@')">📋 คัดลอก</button></div>
+        </div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(6);" style="margin-left:0">📄 ดูหลักฐานการจอง / QR Code</button>
-          <a class="ticket-btn-inline" href="https://www.fujiyamaconnect.jp/" target="_blank" style="margin-left:0;text-decoration:none">🌐 เปิดเว็บ Fujiyama Connect ↗</a>
+          <a class="ticket-btn-inline" href="https://www.fujiyamaconnect.jp/mypage/ticket/?wovn=en" target="_blank" style="margin-left:0;text-decoration:none">🌐 เปิดเว็บ Fujiyama Connect ↗</a>
         </div>
       </div>
 
@@ -2649,7 +2693,8 @@ details.t-detail .t-inner {
   <div class="callout tip">
     <strong>✅ จองบัสแล้วเรียบร้อย — รอบ 11:50 → 13:35 (ถึง Busta Shinjuku)</strong>
     สายชินจูกุ - ฟูจิโกโกะ เที่ยว 1404 (คันที่ 1) · ที่นั่ง <strong>01C (ชาย), 01D (หญิง)</strong><br>
-    <div style="margin-top:10px">
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(13);" style="margin-left:0">📄 ดูรูปตั๋ว / QR</button>
       <a href="https://www.highwaybus.com/gp/inbound/inbWebticketPrint?eb7742a0e2852121948e209bffe236dc&lang=TH&ticket_type=mobile" target="_blank" class="book-link" style="background:#e0f2fe;color:#0284c7;padding:5px 12px;border-radius:8px;font-weight:700">📱 เปิดตั๋วออนไลน์ Mobile Ticket (highwaybus.com) ↗</a>
     </div>
   </div>
@@ -2970,7 +3015,12 @@ details.t-detail .t-inner {
     <div class="card tip">
       <div class="tip-title">📋 ทำตามลำดับ</div>
       <ul>
-        <li>ลงเครื่อง Terminal 3 → เดินตาม Immigration → ยื่น Passport + Visit Japan Web QR</li>
+        <li>ลงเครื่อง Terminal 3 → เดินตาม Immigration → ยื่น Passport + Visit Japan Web QR
+          <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" data-no-translate>
+            <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(11);" style="margin-left:0;background:#1d4ed8;color:#fff;border-color:#1d4ed8">📱 Visit Japan QR (เบนซ์)</button>
+            <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(12);" style="margin-left:0;background:#0284c7;color:#fff;border-color:#0284c7">📱 Visit Japan QR (อัน)</button>
+          </div>
+        </li>
         <li>รับกระเป๋า → ผ่าน Customs → ออก Arrivals Hall ชั้น 1</li>
         <li>ซื้อบัตร IC Card (Suica) ที่ตู้ JR East สีเขียว (ชั้น 1) หรือเคาน์เตอร์ Ninja WiFi (ชั้น 2)</li>
       </ul>
@@ -3906,7 +3956,11 @@ details.t-detail .t-inner {
         </div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(6);" style="margin-left:0">📄 ดูรูปตั๋ว / QR Code</button>
-          <a class="ticket-btn-inline" href="https://www.fujiyamaconnect.jp/" target="_blank" style="margin-left:0;text-decoration:none">🌐 เปิดเว็บ Fujiyama Connect ↗</a>
+          <a class="ticket-btn-inline" href="https://www.fujiyamaconnect.jp/mypage/ticket/?wovn=en" target="_blank" style="margin-left:0;text-decoration:none">🌐 เปิดเว็บ Fujiyama Connect ↗</a>
+        </div>
+        <div class="cred-box" data-no-translate>
+          <div class="cred-row"><span class="cred-lbl">User:</span><code class="cred-val">Benz.thanes@gmail.com</code><button type="button" class="cred-btn" onclick="copyCredText(this, 'Benz.thanes@gmail.com')">📋 คัดลอก</button></div>
+          <div class="cred-row"><span class="cred-lbl">Pass:</span><code class="cred-val" data-pw="Benzyoza8369@">•••••••••••••</code><button type="button" class="cred-btn" onclick="toggleCredPw(this)" title="แสดง/ซ่อนรหัสผ่าน">👁️</button><button type="button" class="cred-btn" onclick="copyCredText(this, 'Benzyoza8369@')">📋 คัดลอก</button></div>
         </div>
         <details class="t-detail" style="margin-top:10px">
           <summary>ดูขั้นตอนเดินทาง</summary>
@@ -4183,6 +4237,7 @@ details.t-detail .t-inner {
           <span class="tag tag-price">1号車 ที่นั่ง 01C, 01D</span>
         </div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ticket-btn-inline" type="button" onclick="openHotelTicket(13);" style="margin-left:0">📄 ดูรูปตั๋ว / QR</button>
           <a href="https://www.highwaybus.com/gp/inbound/inbWebticketPrint?eb7742a0e2852121948e209bffe236dc&lang=TH&ticket_type=mobile" target="_blank" class="ticket-btn-inline" style="margin-left:0;text-decoration:none">📱 เปิดตั๋วออนไลน์ Mobile Ticket (highwaybus.com) ↗</a>
         </div>
         <details class="t-detail" style="margin-top:10px">
@@ -5152,9 +5207,11 @@ details.t-detail .t-inner {
     <div class="card hotel ticket-card" onclick="openHotelTicket(9)" role="button" tabindex="0" title="คลิกเพื่อดู E-ticket ANA (เบนซ์)" style="border-left-color:#00205b"><span class="icon">✈️</span><div style="flex:1;min-width:0"><div class="name" style="color:#00205b">10 &amp; 22 ธ.ค. · ตั๋วเครื่องบิน ANA (BKK ⇄ Haneda) — เบนซ์</div><div class="meta">NH878 (14:20→22:10) ⇄ NH877 (01:25→06:30) · ที่นั่ง 26J, 30J · (ANA)</div></div><div class="hotel-right-badges"><span class="hotel-price-badge" style="background:#f0f7ff;color:#00205b;border-color:rgba(0,32,91,0.25)">15,785 ฿</span><span class="ticket-badge" style="background:#00205b;color:#fff">📄 ตั๋วเบนซ์</span></div></div>
     <div class="card hotel ticket-card" onclick="openHotelTicket(10)" role="button" tabindex="0" title="คลิกเพื่อดู E-ticket ANA (อัน)" style="border-left-color:#0284c7"><span class="icon">✈️</span><div style="flex:1;min-width:0"><div class="name" style="color:#0284c7">10 &amp; 22 ธ.ค. · ตั๋วเครื่องบิน ANA (BKK ⇄ Haneda) — อัน</div><div class="meta">NH878 (14:20→22:10) ⇄ NH877 (01:25→06:30) · ที่นั่ง 26K, 30K · (ANA)</div></div><div class="hotel-right-badges"><span class="hotel-price-badge" style="background:#f0f9ff;color:#0284c7;border-color:rgba(2,132,199,0.25)">15,785 ฿</span><span class="ticket-badge" style="background:#0284c7;color:#fff">📄 ตั๋วอัน</span></div></div>
     <div class="card hotel ticket-card bus" onclick="openHotelTicket(6)" role="button" tabindex="0" title="คลิกเพื่อดูรูปตั๋วบัส / QR"><span class="icon">🚌</span><div style="flex:1;min-width:0"><div class="name">16 ธ.ค. · Highway Bus: Shizuoka → Kawaguchiko (15:00)</div><div class="meta">1号車 ที่นั่ง 05D, 05C · (Fujiyama Connect)</div></div><div class="hotel-right-badges"><span class="hotel-price-badge">3,000 ¥/คน</span><span class="ticket-badge" style="background:#0284c7;color:#fff">📄 ดูตั๋ว/QR</span></div></div>
-    <a class="card hotel ticket-card bus" href="https://www.highwaybus.com/gp/inbound/inbWebticketPrint?eb7742a0e2852121948e209bffe236dc&lang=TH&ticket_type=mobile" target="_blank" title="คลิกเพื่อเปิดตั๋วออนไลน์" style="text-decoration:none"><span class="icon">🚌</span><div style="flex:1;min-width:0"><div class="name">18 ธ.ค. · Highway Bus: Kawaguchiko → Shinjuku (11:50)</div><div class="meta">1号車 ที่นั่ง 01C, 01D · (highwaybus.com)</div></div><div class="hotel-right-badges"><span class="hotel-price-badge">~2,200 ¥</span><span class="ticket-badge" style="background:#0284c7;color:#fff">📱 ตั๋วออนไลน์ ↗</span></div></a>
+    <div class="card hotel ticket-card bus" onclick="openHotelTicket(13)" role="button" tabindex="0" title="คลิกเพื่อดูรูปตั๋วบัส / QR"><span class="icon">🚌</span><div style="flex:1;min-width:0"><div class="name">18 ธ.ค. · Highway Bus: Kawaguchiko → Shinjuku (11:50)</div><div class="meta">1号車 ที่นั่ง 01C, 01D · (highwaybus.com)</div></div><div class="hotel-right-badges"><span class="hotel-price-badge">~2,200 ¥</span><span class="ticket-badge" style="background:#0284c7;color:#fff">📄 ดูตั๋ว/QR</span><a class="ticket-badge" href="https://www.highwaybus.com/gp/inbound/inbWebticketPrint?eb7742a0e2852121948e209bffe236dc&lang=TH&ticket_type=mobile" target="_blank" onclick="event.stopPropagation();" style="background:#e0f2fe;color:#0284c7;text-decoration:none">📱 เว็บ ↗</a></div></div>
     <div class="card hotel ticket-card insurance" onclick="openHotelTicket(7)" role="button" tabindex="0" title="คลิกเพื่อดูกรมธรรม์"><span class="icon">🛡️</span><div style="flex:1;min-width:0"><div class="name">ประกัน Sompo TravelJoy — เบนซ์ (Mr. Thanes)</div><div class="meta">คุ้มครอง 10–22 ธ.ค. 2026 · Standard Plus · Ref: B120261100198950</div></div><div class="hotel-right-badges"><span class="ticket-badge" style="background:#dc2626;color:#fff">📄 ดูกรมธรรม์</span></div></div>
     <div class="card hotel ticket-card insurance" onclick="openHotelTicket(8)" role="button" tabindex="0" title="คลิกเพื่อดูกรมธรรม์"><span class="icon">🛡️</span><div style="flex:1;min-width:0"><div class="name">ประกัน Sompo TravelJoy — อัน (Miss Mananya)</div><div class="meta">คุ้มครอง 10–22 ธ.ค. 2026 · Standard Plus · Ref: B120261100198950</div></div><div class="hotel-right-badges"><span class="ticket-badge" style="background:#dc2626;color:#fff">📄 ดูกรมธรรม์</span></div></div>
+    <div class="card hotel ticket-card" onclick="openHotelTicket(11)" role="button" tabindex="0" title="คลิกเพื่อดู Visit Japan Web QR (เบนซ์)" style="border-left-color:#1d4ed8"><span class="icon">🛃</span><div style="flex:1;min-width:0"><div class="name">Visit Japan Web QR — เบนซ์ (SRIAMORNRUTTANAKUL THANES)</div><div class="meta">สำหรับตรวจคนเข้าเมืองและศุลกากร · Terminal 3</div></div><div class="hotel-right-badges"><span class="ticket-badge" style="background:#1d4ed8;color:#fff">📱 ดู QR</span></div></div>
+    <div class="card hotel ticket-card" onclick="openHotelTicket(12)" role="button" tabindex="0" title="คลิกเพื่อดู Visit Japan Web QR (อัน)" style="border-left-color:#0284c7"><span class="icon">🛃</span><div style="flex:1;min-width:0"><div class="name">Visit Japan Web QR — อัน (PIANMANAKIT MANANYA)</div><div class="meta">สำหรับตรวจคนเข้าเมืองและศุลกากร · Terminal 3</div></div><div class="hotel-right-badges"><span class="ticket-badge" style="background:#0284c7;color:#fff">📱 ดู QR</span></div></div>
     <div class="card tip">
       <div class="tip-title">📅 จองก่อน = เที่ยวง่ายขึ้น</div>
       <div class="dest-table-wrap" style="margin-top:10px">
@@ -5950,6 +6007,39 @@ details.t-detail .t-inner {
       ],
       tabTitles: ['หน้า 1 (เที่ยวบิน & ที่นั่ง)', 'หน้า 2 (ใบเสร็จ & ยอดชำระ)', 'หน้า 3 (เงื่อนไขตั๋ว)'],
       tabTitlesEn: ['Page 1 (Flight & Seats)', 'Page 2 (Receipt & Total)', 'Page 3 (Ticket Rules)']
+    },
+    {
+      title: 'Visit Japan Web QR — เบนซ์',
+      dates: '10 ธ.ค. 2026 · Haneda Terminal 3',
+      app: 'Visit Japan Web',
+      appColor: '#1d4ed8',
+      price: 'Immigration + Customs',
+      priceThb: 'SRIAMORNRUTTANAKUL THANES',
+      priceNote: 'vjw.digital.go.jp',
+      bookingId: 'แสดง QR Code นี้ตอนผ่าน ตม. และศุลกากร',
+      images: ['../ticket/vjw_qr_thanes.jpg']
+    },
+    {
+      title: 'Visit Japan Web QR — อัน',
+      dates: '10 ธ.ค. 2026 · Haneda Terminal 3',
+      app: 'Visit Japan Web',
+      appColor: '#0284c7',
+      price: 'Immigration + Customs',
+      priceThb: 'PIANMANAKIT MANANYA',
+      priceNote: 'vjw.digital.go.jp',
+      bookingId: 'แสดง QR Code นี้ตอนผ่าน ตม. และศุลกากร',
+      images: ['../ticket/vjw_qr_mananya.jpg']
+    },
+    {
+      title: 'Highway Bus: Kawaguchiko → Shinjuku',
+      dates: '18 ธ.ค. 2026 (ศ) · 11:50 → 13:35',
+      app: 'Highwaybus.com',
+      appColor: '#0284c7',
+      price: '~2,200 ¥/คน',
+      priceThb: '2 ที่นั่ง (01C, 01D)',
+      priceNote: 'เที่ยว 1404 · คันที่ 1 (ถึง Busta Shinjuku)',
+      bookingId: 'ชินจูกุ - ฟูจิโกโกะ · ผู้ใหญ่ ชาย 1, หญิง 1',
+      images: ['../ticket/06_bus_kawaguchiko_shinjuku_qr.png']
     }
   ];
 
@@ -6013,6 +6103,24 @@ details.t-detail .t-inner {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeHotelTicket();
   });
+
+  window.toggleCredPw = function(btn) {
+    const valEl = btn.previousElementSibling;
+    if (!valEl) return;
+    const isHidden = valEl.textContent.includes('•');
+    valEl.textContent = isHidden ? valEl.getAttribute('data-pw') : '•••••••••••••';
+    btn.textContent = isHidden ? '🙈' : '👁️';
+  };
+
+  window.copyCredText = function(btn, text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ แล้ว';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    }
+  };
 </script>
 
 <div id="copyToast" class="toast-notice">📋 คัดลอกแล้ว ✨</div>
